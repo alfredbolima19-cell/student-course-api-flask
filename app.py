@@ -4,7 +4,18 @@ from flask_cors import CORS
 import os
 
 app = Flask(__name__)
-
+@app.route("/", methods=["GET"])
+def home():
+    return jsonify({
+        "service": "Student Course API",
+        "version": "1.0.0",
+        "status": "running",
+        "endpoints": {
+            "health": "/api/health",
+            "all_courses": "/api/courses",
+            "single_course": "/api/courses/1"
+        }
+    }), 200
 # CORS for classroom API demonstration
 CORS(app, resources={r"/api/*": {"origins": "*"}})
 
